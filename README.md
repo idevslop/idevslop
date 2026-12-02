@@ -1,5 +1,5 @@
 ﻿<p align="center">
-  <img src="assets/banner.svg?v=2" alt="idevslop — independent software, monochrome by design" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/hero.svg" alt="idevslop — independent software, monochrome by design" width="100%">
 </p>
 
 <p align="center">
@@ -13,13 +13,13 @@
 </p>
 
 <p align="center">
-  <img src="assets/rule.svg?v=2" alt="" width="72%">
+  <img src="assets/rule.svg" alt="" width="72%">
 </p>
 
 <h3 align="center">01 — SIGNAL</h3>
 
 <p align="center">
-  <img src="assets/dashboard.svg?v=2" alt="Repositories, contributions, languages and stars" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/signal.svg" alt="Repositories, languages, lines of Rust and stars" width="100%">
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 <h3 align="center">02 — ACTIVITY</h3>
 
 <p align="center">
-  <img src="assets/activity.svg?v=2" alt="Contribution calendar for the last twelve months" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/calendar.svg" alt="Contribution calendar for the last twelve months" width="100%">
 </p>
 
 <p align="center">
@@ -39,17 +39,17 @@
 <h3 align="center">03 — LANGUAGES</h3>
 
 <p align="center">
-  <img src="assets/languages.svg?v=2" alt="Language breakdown across repositories" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/language-mix.svg" alt="Language breakdown across repositories" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/rule.svg?v=2" alt="" width="72%">
+  <img src="assets/rule.svg" alt="" width="72%">
 </p>
 
 <h3 align="center">04 — FEATURED BUILD</h3>
 
 <p align="center">
-  <img src="assets/featured.svg?v=2" alt="Featured build: Seshat Archive" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/featured-build.svg" alt="Featured build: Seshat Archive" width="100%">
 </p>
 
 <p align="center">
@@ -59,7 +59,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/seshat-home.png?v=2" alt="Seshat Archive home feed with monochrome placeholder artwork" width="100%">
+  <img src="assets/seshat-home.png" alt="Seshat Archive home feed with monochrome placeholder artwork" width="100%">
   <br>
   <sub>Demo library with synthetic artwork · the source stays private while it stabilizes.</sub>
 </p>
@@ -67,7 +67,7 @@
 <h3 align="center">05 — SOURCE</h3>
 
 <p align="center">
-  <img src="assets/source-map.svg?v=2" alt="Bar chart of Rust source lines by module" width="92%">
+  <img src="assets/source-map.svg" alt="Bar chart of Rust source lines by module" width="92%">
 </p>
 
 <p align="center">
@@ -85,7 +85,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/rule.svg?v=2" alt="" width="72%">
+  <img src="assets/rule.svg" alt="" width="72%">
 </p>
 
 <p align="center">

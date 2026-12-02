@@ -183,8 +183,8 @@ def banner(data, today, day_number, total_contributions) -> str:
   {txt(296, 410, "GITHUB.COM/IDEVSLOP", 12, "#6f6f6f", mono=True, tracking=2)}
   {txt(292, 436, "THE ARCHIVE IS JUST BEGINNING", 11, "#3f3f3f", mono=True, tracking=2)}
 
-  {txt(1524, 52, f"DAY {day_number:03d}", 12, "#6f6f6f", anchor="end", mono=True, tracking=2)}
-  {txt(1524, 74, f"{total_contributions} CONTRIBUTION{'S' if total_contributions != 1 else ''}", 11, "#454545", anchor="end", mono=True, tracking=2)}
+  {txt(1524, 52, "PROFILE / 001", 12, "#6f6f6f", anchor="end", mono=True, tracking=2)}
+  {txt(1524, 74, "MONOCHROME / BY DESIGN", 11, "#454545", anchor="end", mono=True, tracking=2)}
   <path d="M0 459H1600" stroke="#232323" stroke-width="1"/>
   <path d="M0 0H380" stroke="url(#edge)" stroke-width="2"/>
 </svg>
@@ -194,8 +194,8 @@ def banner(data, today, day_number, total_contributions) -> str:
 def dashboard(data, today, day_number, total_contributions, language_count, repo_count, private_count, stars) -> str:
     cells = [
         ("REPOSITORIES", str(repo_count), f"{private_count} private" if private_count else "all public"),
-        ("CONTRIBUTIONS", str(total_contributions), "last 12 months"),
         ("LANGUAGES", str(language_count), "across all repos"),
+        ("LINES OF RUST", f"{FEATURED['lines']:,}", "in Seshat Archive"),
         ("STARS", str(stars), "earned so far"),
     ]
     parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
@@ -203,7 +203,7 @@ def dashboard(data, today, day_number, total_contributions, language_count, repo
   <desc id="desc">{repo_count} repositories, {total_contributions} contributions, {language_count} languages and {stars} stars.</desc>
   <rect width="1200" height="300" rx="16" fill="{BG}" stroke="{LINE}"/>
   {txt(48, 62, "SIGNAL", 22, INK, 600, tracking=8)}
-  {txt(1152, 62, f"DAY {day_number:03d} · {today.isoformat()}", 11, DIM, anchor="end", mono=True, tracking=2)}
+  {txt(1152, 62, f"SNAPSHOT · {today.isoformat()}", 11, DIM, anchor="end", mono=True, tracking=2)}
   <path d="M48 82H1152" stroke="{LINE}" stroke-width="1"/>''']
     for index, (label, value, note) in enumerate(cells):
         x = 48 + index * 288
@@ -248,7 +248,7 @@ def activity(data, today, total_contributions) -> str:
   <desc id="desc">{total_contributions} contributions in the last twelve months.</desc>
   <rect width="1200" height="300" rx="16" fill="{BG}" stroke="{LINE}"/>
   {txt(48, 62, "ACTIVITY", 22, INK, 600, tracking=8)}
-  {txt(1152, 62, f"{total_contributions} CONTRIBUTION{'S' if total_contributions != 1 else ''} · LAST 12 MONTHS", 11, DIM, anchor="end", mono=True, tracking=2)}
+  {txt(1152, 62, f"SINCE {today.isoformat()}", 11, DIM, anchor="end", mono=True, tracking=2)}
   <path d="M48 82H1152" stroke="{LINE}" stroke-width="1"/>''']
 
     # Month labels at transitions, with at least three weeks between labels.
@@ -439,12 +439,12 @@ def main():
 
     ASSETS.mkdir(parents=True, exist_ok=True)
     outputs = {
-        "banner.svg": banner(data, today, day_number, total_contributions),
-        "dashboard.svg": dashboard(data, today, day_number, total_contributions,
-                                   len(langs), repo_count, private_count, stars),
-        "activity.svg": activity(data, today, total_contributions),
-        "languages.svg": languages(data),
-        "featured.svg": featured(today, day_number),
+        "hero.svg": banner(data, today, day_number, total_contributions),
+        "signal.svg": dashboard(data, today, day_number, total_contributions,
+                                len(langs), repo_count, private_count, stars),
+        "calendar.svg": activity(data, today, total_contributions),
+        "language-mix.svg": languages(data),
+        "featured-build.svg": featured(today, day_number),
         "rule.svg": rule(),
     }
     for name, content in outputs.items():

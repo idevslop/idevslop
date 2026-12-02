@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">Featured build: Seshat Archive</title>
+  <desc id="desc">A native Rust/egui reader for exported Patreon channels. 2,618 lines of Rust across 4 modules.</desc>
+  <defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" rx="16" fill="#0b0b0b" stroke="#242424"/>
+  <rect width="1200" height="380" rx="16" fill="url(#fg)"/>
+
+  <text x="56" y="62" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="11" letter-spacing="3">FEATURED / PRIVATE BUILD</text>
+  <text x="56" y="132" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="3">SESHAT ARCHIVE</text>
+  <text x="56" y="170" fill="#bdbdbd" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16">A native Rust/egui reader for exported Patreon channels.</text>
+
+  <rect x="56" y="208" width="700" height="64" rx="10" fill="#101010" stroke="#242424"/>
+  <text x="76" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">2,618</text>
+  <text x="76" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">LINES OF RUST</text>
+  <text x="236" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">4</text>
+  <text x="236" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">MODULES</text>
+  <text x="372" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">3</text>
+  <text x="372" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">PLAYERS</text>
+  <text x="506" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">0</text>
+  <text x="506" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">WEBVIEWS</text>
+  <text x="624" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">1</text>
+  <text x="624" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">COMMITS</text>
+
+  <text x="56" y="322" fill="#6f6f6f" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="2">RUST · EGUI · EFRAME · WINDOWS</text>
+  <g transform="translate(1012 334)">
+    <rect x="-74" y="-13" width="148" height="26" rx="13" fill="none" stroke="#333333"/>
+    <path d="M-58 -2v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+    <rect x="-61" y="-3" width="20" height="13" rx="2" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
+    <text x="-34" y="4" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">SOURCE PRIVATE</text>
+  </g>
+
+  <g transform="translate(1000 178)">
+    <rect x="-86" y="-72" width="172" height="144" rx="10" fill="#0d0d0d" stroke="#333333"/>
+    <rect x="-86" y="-72" width="172" height="24" rx="10" fill="#151515" stroke="#333333"/>
+    <circle cx="-72" cy="-60" r="2.4" fill="#4a4a4a"/>
+    <circle cx="-62" cy="-60" r="2.4" fill="#4a4a4a"/>
+    <circle cx="-52" cy="-60" r="2.4" fill="#4a4a4a"/>
+    <g transform="translate(0 6) scale(0.42)" opacity="1.0"><path d="M0 -96 L13.9 -30.5 L83.4 -46.4 L37.4 5.7 L84 56.4 L14.4 39.5 L0 105 L-14.4 39.5 L-84 56.4 L-37.4 5.7 L-83.4 -46.4 L-13.9 -30.5 Z" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.5" stroke-linejoin="round"/></g>
+    <rect x="-66" y="42" width="46" height="18" rx="3" fill="#1c1c1c" stroke="#2e2e2e"/>
+    <rect x="-12" y="42" width="46" height="18" rx="3" fill="#1c1c1c" stroke="#2e2e2e"/>
+    <rect x="42" y="42" width="30" height="18" rx="3" fill="#1c1c1c" stroke="#2e2e2e"/>
+  </g>
+
+  <text x="1152" y="62" fill="#4a4a4a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" text-anchor="end" letter-spacing="2">DAY 001</text>
+</svg>

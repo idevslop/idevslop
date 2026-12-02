@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <sub>Day one. One repository, one contribution, two languages — and a lot of room left in the graph.</sub>
+  <sub>Day one. The first repositories, the first contributions, and a lot of room left in the graph.</sub>
 </p>
 
 <h3 align="center">02 — ACTIVITY</h3>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the monochrome SVG dashboard used by github.com/idevslop.
+"""Generate the SVG dashboard used by github.com/idevslop.
 
 The script pulls live account data from the GitHub GraphQL API and rewrites
 the graphs in assets/. Run it by hand, or let the scheduled workflow
@@ -40,7 +40,6 @@ FEATURED = {
     "lines": 2618,
     "modules": 4,
     "players": 3,
-    "webviews": 0,
     "commits": 1,
 }
 
@@ -152,7 +151,7 @@ def fetch_avatar(url: str) -> str:
 def banner(data, today, day_number, total_contributions, avatar_b64) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="title desc">
   <title id="title">idevslop</title>
-  <desc id="desc">Monochrome profile banner for idevslop, independent software for niche interests.</desc>
+  <desc id="desc">Profile banner for idevslop, independent software for niche interests.</desc>
   <defs>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
@@ -199,7 +198,6 @@ def banner(data, today, day_number, total_contributions, avatar_b64) -> str:
   {txt(292, 436, "THE ARCHIVE IS JUST BEGINNING", 11, "#3f3f3f", mono=True, tracking=2)}
 
   {txt(1524, 52, "PROFILE / 001", 12, "#6f6f6f", anchor="end", mono=True, tracking=2)}
-  {txt(1524, 74, "MONOCHROME / BY DESIGN", 11, "#454545", anchor="end", mono=True, tracking=2)}
   <path d="M0 459H1600" stroke="#232323" stroke-width="1"/>
   <path d="M0 0H380" stroke="url(#edge)" stroke-width="2"/>
 </svg>
@@ -389,17 +387,15 @@ def featured(today, day_number) -> str:
   {txt(56, 132, f["name"], 52, INK, 600, tracking=3)}
   {txt(56, 170, f["tagline"], 16, "#bdbdbd")}
 
-  {panel(56, 208, 700, 64, 10)}
+  {panel(56, 208, 620, 64, 10)}
   {txt(76, 236, f"{f['lines']:,}", 24, INK, 600)}
   {txt(76, 258, "LINES OF RUST", 9, MUTED, mono=True, tracking=1.5)}
   {txt(236, 236, str(f["modules"]), 24, INK, 600)}
   {txt(236, 258, "MODULES", 9, MUTED, mono=True, tracking=1.5)}
-  {txt(372, 236, str(f["players"]), 24, INK, 600)}
-  {txt(372, 258, "PLAYERS", 9, MUTED, mono=True, tracking=1.5)}
-  {txt(506, 236, str(f["webviews"]), 24, INK, 600)}
-  {txt(506, 258, "WEBVIEWS", 9, MUTED, mono=True, tracking=1.5)}
-  {txt(624, 236, str(f["commits"]), 24, INK, 600)}
-  {txt(624, 258, "COMMITS", 9, MUTED, mono=True, tracking=1.5)}
+  {txt(396, 236, str(f["players"]), 24, INK, 600)}
+  {txt(396, 258, "PLAYERS", 9, MUTED, mono=True, tracking=1.5)}
+  {txt(556, 236, str(f["commits"]), 24, INK, 600)}
+  {txt(556, 258, "COMMITS", 9, MUTED, mono=True, tracking=1.5)}
 
   {txt(56, 322, "RUST · EGUI · EFRAME · WINDOWS", 10, "#6f6f6f", mono=True, tracking=2)}
   <g transform="translate(1012 334)">

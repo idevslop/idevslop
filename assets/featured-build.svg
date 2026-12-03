@@ -14,17 +14,15 @@
   <text x="56" y="132" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="3">SESHAT ARCHIVE</text>
   <text x="56" y="170" fill="#bdbdbd" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16">A native Rust/egui reader for exported Patreon channels.</text>
 
-  <rect x="56" y="208" width="700" height="64" rx="10" fill="#101010" stroke="#242424"/>
+  <rect x="56" y="208" width="620" height="64" rx="10" fill="#101010" stroke="#242424"/>
   <text x="76" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">2,618</text>
   <text x="76" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">LINES OF RUST</text>
   <text x="236" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">4</text>
   <text x="236" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">MODULES</text>
-  <text x="372" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">3</text>
-  <text x="372" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">PLAYERS</text>
-  <text x="506" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">0</text>
-  <text x="506" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">WEBVIEWS</text>
-  <text x="624" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">1</text>
-  <text x="624" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">COMMITS</text>
+  <text x="396" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">3</text>
+  <text x="396" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">PLAYERS</text>
+  <text x="556" y="236" fill="#f2f2f2" font-family="Segoe UI, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600">1</text>
+  <text x="556" y="258" fill="#8a8a8a" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="1.5">COMMITS</text>
 
   <text x="56" y="322" fill="#6f6f6f" font-family="Cascadia Mono, SFMono-Regular, Consolas, monospace" font-size="10" letter-spacing="2">RUST · EGUI · EFRAME · WINDOWS</text>
   <g transform="translate(1012 334)">

@@ -10,6 +10,7 @@ Only the Python standard library is required.
 """
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import json
 import os
@@ -104,6 +105,7 @@ def fetch() -> dict:
     query($login: String!) {
       user(login: $login) {
         createdAt
+        avatarUrl(size: 256)
         followers { totalCount }
         publicRepos: repositories(privacy: PUBLIC) { totalCount }
         contributionsCollection {
@@ -139,7 +141,13 @@ def fetch() -> dict:
     return body["data"]["user"]
 
 
-def banner(data, today, day_number, total_contributions) -> str:
+def fetch_avatar(url: str) -> str:
+    request = urllib.request.Request(url, headers={"User-Agent": "seshat-profile-generator"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return base64.b64encode(response.read()).decode("ascii")
+
+
+def banner(data, today, day_number, total_contributions, avatar_b64) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="title desc">
   <title id="title">idevslop</title>
   <desc id="desc">Monochrome profile banner for idevslop, independent software for niche interests.</desc>
@@ -155,6 +163,7 @@ def banner(data, today, day_number, total_contributions) -> str:
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#191919" stroke-width="1"/>
     </pattern>
+    <clipPath id="avatarClip"><circle cx="168" cy="230" r="72"/></clipPath>
   </defs>
 
   <rect width="1600" height="460" fill="{BG}"/>
@@ -174,7 +183,11 @@ def banner(data, today, day_number, total_contributions) -> str:
     <rect x="1220" y="430" width="160" height="6" rx="3"/>
   </g>
 
-  {mark(168, 230, 0.98)}
+  <circle cx="168" cy="230" r="82" fill="none" stroke="#3a3a3a" stroke-width="1.4"/>
+  <circle cx="168" cy="230" r="72" fill="#0f0f0f"/>
+  <image href="data:image/png;base64,{avatar_b64}" x="96" y="158" width="144" height="144"
+         clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice"/>
+  <circle cx="168" cy="230" r="72" fill="none" stroke="#7a7a7a" stroke-width="1.4"/>
 
   {txt(292, 190, "IDEVSLOP", 98, INK, 600, tracking=12)}
   {txt(296, 236, "INDEPENDENT SOFTWARE · EST. 2026", 13, MUTED, mono=True, tracking=3)}
@@ -437,9 +450,10 @@ def main():
     stars = sum(repo["stargazerCount"] for repo in repos["nodes"])
     langs = {edge["node"]["name"] for repo in repos["nodes"] for edge in repo["languages"]["edges"]}
 
+    avatar_b64 = fetch_avatar(data["avatarUrl"])
     ASSETS.mkdir(parents=True, exist_ok=True)
     outputs = {
-        "hero.svg": banner(data, today, day_number, total_contributions),
+        "hero-avatar.svg": banner(data, today, day_number, total_contributions, avatar_b64),
         "signal.svg": dashboard(data, today, day_number, total_contributions,
                                 len(langs), repo_count, private_count, stars),
         "calendar.svg": activity(data, today, total_contributions),

@@ -1,5 +1,5 @@
 ﻿<p align="center">
-  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/hero.svg" alt="idevslop — independent software, monochrome by design" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/hero-avatar.svg" alt="idevslop — independent software, monochrome by design" width="100%">
 </p>
 
 <p align="center">

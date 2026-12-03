@@ -1,0 +1,66 @@
+name: Refresh profile assets
+
+# Regenerates the SVG dashboard, contribution calendar, language mix, and
+# banner from live GitHub data, then commits them if anything changed.
+#
+# Requires a repository secret named PROFILE_TOKEN: a classic personal access
+# token with the `read:user` and `repo` scopes (private repositories included).
+# Add it under Settings -> Secrets and variables -> Actions before the first run.
+
+on:
+  schedule:
+    # Every six hours. Scheduled runs use UTC and may start a little late.
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_profile_assets.py"
+      - ".github/workflows/refresh-profile-assets.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile-assets
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check for the profile token
+        env:
+          TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Missing PROFILE_TOKEN secret. Add a classic PAT with read:user and repo scopes."
+            exit 1
+          fi
+
+      - name: Regenerate assets from live GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          PROFILE_LOGIN: idevslop
+        run: python scripts/generate_profile_assets.py
+
+      - name: Commit refreshed assets
+        run: |
+          if git diff --quiet -- assets; then
+            echo "Assets already current."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "Refresh profile assets"
+          git push

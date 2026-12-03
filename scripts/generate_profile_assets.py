@@ -2,7 +2,8 @@
 """Generate the monochrome SVG dashboard used by github.com/idevslop.
 
 The script pulls live account data from the GitHub GraphQL API and rewrites
-the graphs in assets/. Run it whenever the numbers should change.
+the graphs in assets/. Run it by hand, or let the scheduled workflow
+(.github/workflows/refresh-profile-assets.yml) do it every six hours.
 
     GITHUB_TOKEN=$(gh auth token) PROFILE_LOGIN=idevslop python scripts/generate_profile_assets.py
 

@@ -15,6 +15,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import urllib.request
 import xml.sax.saxutils as xml
 
@@ -424,6 +425,37 @@ def featured(today, day_number) -> str:
 '''
 
 
+def strip_shell(svg: str) -> str:
+    body = re.sub(r"^\s*<svg[^>]*>", "", svg)
+    body = re.sub(r"</svg>\s*$", "", body)
+    body = re.sub(r"<title.*?</title>", "", body, flags=re.S)
+    body = re.sub(r"<desc.*?</desc>", "", body, flags=re.S)
+    body = re.sub(
+        r'<rect width="1200" height="\d+" rx="16" fill="#0b0b0b" stroke="#242424"\s*/>',
+        "",
+        body,
+        count=1,
+    )
+    return body.strip()
+
+
+def stack(signal_svg: str, calendar_svg: str, language_svg: str) -> str:
+    signal = strip_shell(signal_svg)
+    calendar = strip_shell(calendar_svg)
+    language = strip_shell(language_svg)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">Signal, activity and languages</title>
+  <desc id="desc">A single panel with repository signal, contribution activity and language mix.</desc>
+  <rect width="1200" height="850" rx="16" fill="{BG}" stroke="{LINE}"/>
+  <g transform="translate(0 0)">{signal}</g>
+  <g transform="translate(0 300)">{calendar}</g>
+  <g transform="translate(0 600)">{language}</g>
+  <path d="M48 300H1152" stroke="{LINE}" stroke-width="1"/>
+  <path d="M48 600H1152" stroke="{LINE}" stroke-width="1"/>
+</svg>
+'''
+
+
 def rule() -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="48" viewBox="0 0 1200 48" role="img" aria-label="Divider">
   <path d="M0 24H540" stroke="#3a3a3a" stroke-width="1"/>
@@ -452,12 +484,16 @@ def main():
 
     avatar_b64 = fetch_avatar(data["avatarUrl"])
     ASSETS.mkdir(parents=True, exist_ok=True)
+    signal_svg = dashboard(data, today, day_number, total_contributions,
+                           len(langs), repo_count, private_count, stars)
+    calendar_svg = activity(data, today, total_contributions)
+    language_svg = languages(data)
     outputs = {
         "hero-avatar.svg": banner(data, today, day_number, total_contributions, avatar_b64),
-        "signal.svg": dashboard(data, today, day_number, total_contributions,
-                                len(langs), repo_count, private_count, stars),
-        "calendar.svg": activity(data, today, total_contributions),
-        "language-mix.svg": languages(data),
+        "signal.svg": signal_svg,
+        "calendar.svg": calendar_svg,
+        "language-mix.svg": language_svg,
+        "stack.svg": stack(signal_svg, calendar_svg, language_svg),
         "featured-build.svg": featured(today, day_number),
         "rule.svg": rule(),
     }

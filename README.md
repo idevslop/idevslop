@@ -7,15 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/signal.svg" alt="Repositories, languages, lines of Rust and stars" width="100%">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/calendar.svg" alt="Contribution calendar for the last twelve months" width="100%">
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/language-mix.svg" alt="Language breakdown across repositories" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/stack.svg" alt="Repositories, languages, contribution calendar, and language breakdown" width="100%">
 </p>
 
 <p align="center">

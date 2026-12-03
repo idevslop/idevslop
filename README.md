@@ -25,9 +25,5 @@
 </p>
 
 <p align="center">
-  <img src="assets/seshat-ingest.png" alt="Seshat Archive download panel" width="100%">
-</p>
-
-<p align="center">
   <img src="assets/source-map-v2.svg" alt="Bar chart of Rust source lines by module" width="92%">
 </p>

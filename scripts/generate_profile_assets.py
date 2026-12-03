@@ -384,7 +384,7 @@ def featured(today, day_number) -> str:
   <rect width="1200" height="380" rx="16" fill="{BG}" stroke="{LINE}"/>
   <rect width="1200" height="380" rx="16" fill="url(#fg)"/>
 
-  {txt(56, 62, "FEATURED / V0.1.0", 11, MUTED, mono=True, tracking=3)}
+  {txt(56, 62, "FEATURED / PUBLIC", 11, MUTED, mono=True, tracking=3)}
   {txt(56, 132, f["name"], 52, INK, 600, tracking=3)}
   {txt(56, 170, f["tagline"], 16, "#bdbdbd")}
 
@@ -400,10 +400,10 @@ def featured(today, day_number) -> str:
 
   {txt(56, 322, "RUST · EGUI · EFRAME · WINDOWS", 10, "#6f6f6f", mono=True, tracking=2)}
   <g transform="translate(1012 334)">
-    <rect x="-74" y="-13" width="148" height="26" rx="13" fill="none" stroke="#333333"/>
-    <path d="M-58 -2v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
-    <rect x="-61" y="-3" width="20" height="13" rx="2" fill="none" stroke="#9a9a9a" stroke-width="1.4"/>
-    {txt(-34, 4, "SOURCE PRIVATE", 9, "#8a8a8a", mono=True, tracking=1.5)}
+    <rect x="-86" y="-13" width="172" height="26" rx="13" fill="none" stroke="#3a3a3a"/>
+    <circle cx="-66" cy="0" r="4" fill="#d8d8d8"/>
+    {txt(-52, 4, "PUBLIC REPO", 9, "#bdbdbd", mono=True, tracking=1.5)}
+    <path d="M58 -3l7 7m0-7v7h-7" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
   </g>
 
   <g transform="translate(1000 178)">
@@ -491,8 +491,8 @@ def main():
         "signal.svg": signal_svg,
         "calendar.svg": calendar_svg,
         "language-mix.svg": language_svg,
-        "stack-v2.svg": stack(signal_svg, calendar_svg, language_svg),
-        "featured-build-v2.svg": featured(today, day_number),
+        "stack-v3.svg": stack(signal_svg, calendar_svg, language_svg),
+        "featured-build-v3.svg": featured(today, day_number),
         "rule.svg": rule(),
     }
     for name, content in outputs.items():

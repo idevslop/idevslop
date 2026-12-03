@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/seshat-download.png" alt="Seshat Archive download panel" width="100%">
+  <img src="assets/seshat-ingest.png" alt="Seshat Archive download panel" width="100%">
 </p>
 
 <p align="center">

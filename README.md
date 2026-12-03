@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/stack.svg" alt="Repositories, languages, contribution calendar, and language breakdown" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/stack-v2.svg" alt="Repositories, languages, contribution calendar, and language breakdown" width="100%">
 </p>
 
 <p align="center">
@@ -15,19 +15,19 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/featured-build.svg" alt="Featured build: Seshat Archive" width="100%">
+  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/featured-build-v2.svg" alt="Featured build: Seshat Archive" width="100%">
 </p>
 
 <p align="center">
-  <b>Seshat Archive</b> turns exported Patreon folders into a native desktop gallery — every downloaded channel, episode, and post in one window.
+  <b>Seshat Archive</b> downloads, archives, converts, and plays Patreon posts in a native Windows app. Paste a creator or post URL, sign in once, and it fetches media with PatreonDownloader, converts HLS to MP4 with FFmpeg, and plays in-app with libmpv.
   <br>
-  Rust + egui, no database. Playback is handed to mpv, ffplay, or VLC.
+  Rust + egui, local-first.
 </p>
 
 <p align="center">
-  <img src="assets/seshat-home.png" alt="Seshat Archive home feed with placeholder artwork" width="100%">
+  <img src="assets/seshat-app.png" alt="Seshat Archive welcome screen" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/source-map.svg" alt="Bar chart of Rust source lines by module" width="92%">
+  <img src="assets/source-map-v2.svg" alt="Bar chart of Rust source lines by module" width="92%">
 </p>

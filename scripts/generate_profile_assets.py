@@ -24,6 +24,7 @@ LOGIN = os.environ.get("PROFILE_LOGIN", "idevslop")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+SEAL = base64.b64encode((ASSETS / "seshat-seal.png").read_bytes()).decode("ascii")
 
 INK = "#f2f2f2"
 MUTED = "#8a8a8a"
@@ -36,11 +37,11 @@ MONO = "Cascadia Mono, SFMono-Regular, Consolas, monospace"
 
 FEATURED = {
     "name": "SESHAT ARCHIVE",
-    "tagline": "A native Rust/egui reader for exported Patreon channels.",
-    "lines": 2618,
-    "modules": 4,
-    "players": 3,
-    "commits": 1,
+    "tagline": "Download, archive, convert, and play Patreon posts in a native Windows app.",
+    "lines": 9568,
+    "modules": 7,
+    "players": 4,
+    "tools": 2,
 }
 
 
@@ -383,7 +384,7 @@ def featured(today, day_number) -> str:
   <rect width="1200" height="380" rx="16" fill="{BG}" stroke="{LINE}"/>
   <rect width="1200" height="380" rx="16" fill="url(#fg)"/>
 
-  {txt(56, 62, "FEATURED / PRIVATE BUILD", 11, MUTED, mono=True, tracking=3)}
+  {txt(56, 62, "FEATURED / V0.1.0", 11, MUTED, mono=True, tracking=3)}
   {txt(56, 132, f["name"], 52, INK, 600, tracking=3)}
   {txt(56, 170, f["tagline"], 16, "#bdbdbd")}
 
@@ -394,8 +395,8 @@ def featured(today, day_number) -> str:
   {txt(236, 258, "MODULES", 9, MUTED, mono=True, tracking=1.5)}
   {txt(396, 236, str(f["players"]), 24, INK, 600)}
   {txt(396, 258, "PLAYERS", 9, MUTED, mono=True, tracking=1.5)}
-  {txt(556, 236, str(f["commits"]), 24, INK, 600)}
-  {txt(556, 258, "COMMITS", 9, MUTED, mono=True, tracking=1.5)}
+  {txt(556, 236, str(f["tools"]), 24, INK, 600)}
+  {txt(556, 258, "TOOLS", 9, MUTED, mono=True, tracking=1.5)}
 
   {txt(56, 322, "RUST · EGUI · EFRAME · WINDOWS", 10, "#6f6f6f", mono=True, tracking=2)}
   <g transform="translate(1012 334)">
@@ -411,13 +412,13 @@ def featured(today, day_number) -> str:
     <circle cx="-72" cy="-60" r="2.4" fill="#4a4a4a"/>
     <circle cx="-62" cy="-60" r="2.4" fill="#4a4a4a"/>
     <circle cx="-52" cy="-60" r="2.4" fill="#4a4a4a"/>
-    {star(0, 6, 0.42, fill="#ffffff", stroke="#7a7a7a")}
+    <image href="data:image/png;base64,{SEAL}" x="-50" y="-45" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>
     <rect x="-66" y="42" width="46" height="18" rx="3" fill="#1c1c1c" stroke="#2e2e2e"/>
     <rect x="-12" y="42" width="46" height="18" rx="3" fill="#1c1c1c" stroke="#2e2e2e"/>
     <rect x="42" y="42" width="30" height="18" rx="3" fill="#1c1c1c" stroke="#2e2e2e"/>
   </g>
 
-  {txt(1152, 62, f"DAY {day_number:03d}", 10, "#4a4a4a", anchor="end", mono=True, tracking=2)}
+  {txt(1152, 62, "V0.1.0 / WINDOWS", 10, "#4a4a4a", anchor="end", mono=True, tracking=2)}
 </svg>
 '''
 
@@ -490,8 +491,8 @@ def main():
         "signal.svg": signal_svg,
         "calendar.svg": calendar_svg,
         "language-mix.svg": language_svg,
-        "stack.svg": stack(signal_svg, calendar_svg, language_svg),
-        "featured-build.svg": featured(today, day_number),
+        "stack-v2.svg": stack(signal_svg, calendar_svg, language_svg),
+        "featured-build-v2.svg": featured(today, day_number),
         "rule.svg": rule(),
     }
     for name, content in outputs.items():

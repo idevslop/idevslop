@@ -1,12 +1,4 @@
 ﻿<p align="center">
-  <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/hero-avatar.svg" alt="idevslop — independent software" width="100%">
-</p>
-
-<p align="center">
-  <img src="assets/rule.svg" alt="" width="72%">
-</p>
-
-<p align="center">
   <img src="https://raw.githubusercontent.com/idevslop/idevslop/main/assets/stack-v3.svg" alt="Repositories, languages, contribution calendar, and language breakdown" width="100%">
 </p>
 
